@@ -1,0 +1,4 @@
+## 2025-05-15 - [HIGH] Fix RCE and DoS vulnerabilities in serialize-javascript
+**Vulnerability:** Remote Code Execution (CVE-2024-52562) and Denial of Service (CVE-2024-52563) in `serialize-javascript` (transitive dependency of `vite-plugin-pwa` via `@rollup/plugin-terser`).
+**Learning:** Modern PWA tools often rely on older versions of Rollup plugins which can pull in vulnerable transitive dependencies. Standard `npm audit fix` may not resolve these if they involve breaking changes or complex dependency trees.
+**Prevention:** Regularly run `npm audit` and use the `overrides` field in `package.json` to force security updates for transitive dependencies when direct updates to parent packages are not yet available or cause unwanted breaking changes. Document these overrides in the configuration files (like `vite.config.js`) for better maintainability.
