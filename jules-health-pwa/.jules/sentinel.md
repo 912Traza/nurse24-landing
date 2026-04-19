@@ -1,0 +1,4 @@
+## 2026-04-19 - Transitive Dependency Vulnerability Management
+**Vulnerability:** Remote Code Execution (RCE) and Denial of Service (DoS) in `serialize-javascript` (CVE-2024-52562, CVE-2024-52563).
+**Learning:** High-severity vulnerabilities can be hidden deep within the dependency tree (e.g., `vite-plugin-pwa` -> `workbox-build` -> `@rollup/plugin-terser` -> `serialize-javascript`). Modern build tools and plugins often pull in older, vulnerable versions of utilities.
+**Prevention:** Regularly run `npm audit` and use the `overrides` (for npm) or `resolutions` (for yarn/pnpm) field in `package.json` to force-upgrade transitive dependencies to secure versions. Document these overrides in configuration files (like `vite.config.js`) to ensure future maintainers understand the security context.
