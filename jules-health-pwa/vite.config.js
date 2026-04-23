@@ -3,6 +3,13 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+/**
+ * Security Note:
+ * We are using `overrides` in package.json to force `serialize-javascript` to ^7.0.5.
+ * This is to mitigate high-severity vulnerabilities (CVE-2024-52562, CVE-2024-52563)
+ * present in the transitive dependencies of `vite-plugin-pwa`.
+ */
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
