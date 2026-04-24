@@ -1,0 +1,4 @@
+## 2026-04-24 - [Dependency Vulnerability in serialize-javascript]
+**Vulnerability:** Transitive dependency `serialize-javascript` (used by `vite-plugin-pwa` via `@rollup/plugin-terser`) was vulnerable to Remote Code Execution (RCE) via RegExp.flags and Date.prototype.toISOString() (CVE-2024-52562) and CPU Exhaustion Denial of Service (DoS) (CVE-2024-52563).
+**Learning:** High severity vulnerabilities can persist in the dependency tree even if the top-level package seems up to date. Direct updates might be blocked by peer dependency constraints or lack of updates in the middle of the chain.
+**Prevention:** Use the `overrides` field in `package.json` to force secure versions of transitive dependencies when direct updates are not feasible or would cause breaking changes. Regularly run `npm audit` to identify such risks.
