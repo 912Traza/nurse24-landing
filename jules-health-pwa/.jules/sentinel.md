@@ -1,0 +1,4 @@
+## 2025-05-22 - [HIGH] Fix RCE and DoS in serialize-javascript
+**Vulnerability:** Transitive dependency `serialize-javascript` (used by `@rollup/plugin-terser` -> `workbox-build` -> `vite-plugin-pwa`) was vulnerable to Remote Code Execution (RCE) via RegExp.flags/Date.prototype.toISOString() (CVE-2024-52562) and Denial of Service (DoS) via crafted array-like objects (CVE-2024-52563).
+**Learning:** High-severity vulnerabilities can hide deep within the dependency tree of common tools like PWA plugins. `npm audit` is essential for surfacing these.
+**Prevention:** Regularly run `npm audit` and use the `overrides` (npm) or `resolutions` (yarn/pnpm) field in `package.json` to force safe versions of transitive dependencies when direct updates to parent packages are not yet available or cause breaking changes.
