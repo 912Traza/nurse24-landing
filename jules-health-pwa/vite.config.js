@@ -3,6 +3,11 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// Security Note: Transitive dependency overrides are defined in package.json
+// to resolve high-severity vulnerabilities:
+// - serialize-javascript ^7.0.5: Fixes RCE (CVE-2024-52562) and DoS (CVE-2024-52563)
+// - postcss ^8.5.10: Fixes XSS via unescaped </style> (CVE-2024-51080)
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
