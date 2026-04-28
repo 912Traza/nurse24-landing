@@ -4,6 +4,14 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
+/**
+ * Security Note:
+ * - serialize-javascript is overridden to ^7.0.5 via package.json to fix:
+ *   - CVE-2024-52562 (RCE via RegExp.flags and Date.prototype.toISOString())
+ *   - CVE-2024-52563 (DoS via crafted array-like objects)
+ * - postcss is updated to ^8.5.10 to fix:
+ *   - CVE-2024-51080 (XSS via Unescaped </style> in CSS Stringify Output)
+ */
 export default defineConfig({
   plugins: [
     react(),
