@@ -23,7 +23,15 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // Correctly handle variables used in JSX (like 'motion' from framer-motion)
+      // and PascalCase components which are often flagged as unused by base JS rules.
+      'no-unused-vars': [
+        'error',
+        {
+          varsIgnorePattern: '^[A-Z_]|motion',
+          argsIgnorePattern: '^[A-Z_]|motion',
+        },
+      ],
     },
   },
 ])
