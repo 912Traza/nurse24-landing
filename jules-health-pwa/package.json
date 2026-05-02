@@ -1,4 +1,5 @@
 {
+  "//": "Security Note: Overrides used to force secure versions of transitive dependencies (CVE-2024-52562, CVE-2024-52563). postcss updated to fixed version for CVE-2024-51080.",
   "name": "jules-health-pwa",
   "private": true,
   "version": "0.0.0",
@@ -27,9 +28,12 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
-    "postcss": "^8.5.9",
+    "postcss": "^8.5.13",
     "tailwindcss": "^4.2.2",
     "vite": "^8.0.8",
     "vite-plugin-pwa": "^1.2.0"
+  },
+  "overrides": {
+    "serialize-javascript": "^7.0.5"
   }
 }
