@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "//": "Security Note: Overriding serialize-javascript for RCE/DoS fix (CVE-2024-52562/3) and updating postcss for XSS fix (CVE-2024-51080)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -27,9 +28,12 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
-    "postcss": "^8.5.9",
+    "postcss": "^8.5.13",
     "tailwindcss": "^4.2.2",
     "vite": "^8.0.8",
     "vite-plugin-pwa": "^1.2.0"
+  },
+  "overrides": {
+    "serialize-javascript": "^7.0.5"
   }
 }
