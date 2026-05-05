@@ -1,0 +1,4 @@
+## 2025-05-14 - Transitive Dependency Vulnerabilities in PWA
+**Vulnerability:** High-severity RCE and DoS vulnerabilities in `serialize-javascript` (CVE-2024-52562, CVE-2024-52563) and moderate-severity XSS in `postcss` (CVE-2024-51080).
+**Learning:** React PWAs often rely on complex build-time plugins (like `vite-plugin-pwa` and `@rollup/plugin-terser`) that pull in vulnerable versions of utilities. Direct updates to `package.json` may not reach these transitive dependencies. Using npm `overrides` is the surgical way to force secure versions across the entire tree without breaking top-level plugins.
+**Prevention:** Regularly run `npm audit` and use the `overrides` field in `package.json` for deep dependency fixes. Note that upgrading `serialize-javascript` to 7.x requires Node.js >= 20.0.0.
