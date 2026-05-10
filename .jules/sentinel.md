@@ -1,0 +1,4 @@
+## 2025-05-10 - Dependency Vulnerability Remediation via Overrides
+**Vulnerability:** Multiple high-severity vulnerabilities (RCE, path traversal, host confusion) were found in transitive dependencies (`serialize-javascript`, `fast-uri`, `@babel/plugin-transform-modules-systemjs`) and a direct dependency (`postcss`).
+**Learning:** Standard `npm audit fix` fails in this project due to peer dependency conflicts between `vite-plugin-pwa@1.2.0` and `vite@8.0.8`. Transitive vulnerabilities must be surgically addressed using the `overrides` field in `package.json` while maintaining existing versions of top-level plugins.
+**Prevention:** Regularly run `npm audit` and use targeted `overrides` for transitive dependencies when direct updates are blocked by peer dependency constraints. Always use `--legacy-peer-deps` during installation to navigate known conflict states in the template.
