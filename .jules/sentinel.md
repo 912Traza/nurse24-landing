@@ -1,0 +1,4 @@
+## 2025-05-15 - Dependency Security Hardening
+**Vulnerability:** Multiple high-severity vulnerabilities in transitive dependencies: `serialize-javascript` (RCE/DoS), `fast-uri` (Path Traversal/Host Confusion), and `@babel/plugin-transform-modules-systemjs` (Arbitrary Code Generation). Also a moderate XSS vulnerability in `postcss`.
+**Learning:** React/Vite boilerplates can often include outdated transitive dependencies. Standard `npm audit fix` may fail due to peer dependency conflicts (e.g., between `vite` and `vite-plugin-pwa`).
+**Prevention:** Use the `overrides` field in `package.json` to surgically update vulnerable transitive dependencies without forcing breaking changes on top-level packages. Always use `--legacy-peer-deps` when encountering resolution conflicts during security patching in this environment.
