@@ -27,9 +27,18 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
-    "postcss": "^8.5.9",
+    "postcss": "^8.5.15",
     "tailwindcss": "^4.2.2",
     "vite": "^8.0.8",
     "vite-plugin-pwa": "^1.2.0"
+  },
+  "//": "Security Overrides: Forced updates to transitive dependencies with known vulnerabilities (GHSA-5c6j-r48x-rmvq, GHSA-q3j6-qgpj-74h6, GHSA-fv7c-fp4j-7gwp, GHSA-jxxr-4gwj-5jf2). Requires Node.js 20+.",
+  "overrides": {
+    "serialize-javascript": "7.0.5",
+    "fast-uri": "3.1.2",
+    "@babel/plugin-transform-modules-systemjs": "7.29.4",
+    "workbox-build": {
+      "brace-expansion": "5.0.6"
+    }
   }
 }
