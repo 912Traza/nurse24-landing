@@ -1,0 +1,4 @@
+## 2025-05-21 - Dependency Vulnerability Remediation in Vite 8 PWA
+**Vulnerability:** Multiple high and moderate vulnerabilities found in transitive dependencies: `serialize-javascript` (RCE/DoS), `fast-uri` (Path Traversal/Host Confusion), `@babel/plugin-transform-modules-systemjs` (Arbitrary Code), and `postcss` (XSS).
+**Learning:** Standard `npm audit fix` fails due to peer dependency conflicts between `vite-plugin-pwa` and `vite` 8. Manual `overrides` in `package.json` are necessary to force secure versions of transitive dependencies without breaking top-level plugins. Specifically, `brace-expansion` 5.0.6 must be nested under `glob` to avoid impacting other components requiring older versions of the same package (like ESLint).
+**Prevention:** Regularly run `npm audit` and use the `overrides` field in `package.json` for surgical dependency updates when automatic fixes are blocked by peer dependency constraints.
