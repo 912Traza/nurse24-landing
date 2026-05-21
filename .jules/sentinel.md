@@ -1,0 +1,4 @@
+## 2026-05-21 - Dependency Vulnerability Remediation and CSP Implementation
+**Vulnerability:** Multiple high and moderate severity vulnerabilities in transitive dependencies: `serialize-javascript` (RCE/DoS), `fast-uri` (path traversal/host confusion), `@babel/plugin-transform-modules-systemjs` (arbitrary code), and `postcss` (XSS).
+**Learning:** React templates often pull in many transitive dependencies that can become outdated. Standard `npm audit fix` can sometimes fail or require legacy peer deps handling. Using the `overrides` field in `package.json` provides a surgical way to enforce secure versions of transitive dependencies without waiting for top-level packages to update.
+**Prevention:** Regularly run `npm audit` and proactively use `overrides` for critical transitive vulnerabilities. Implement defense-in-depth measures like Content Security Policy (CSP) from the start, especially for health-related applications handling sensitive data.
