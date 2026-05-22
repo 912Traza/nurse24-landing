@@ -1,0 +1,4 @@
+## 2025-05-22 - Remediation of Transitive Vulnerabilities and CSP Implementation
+**Vulnerability:** The project had multiple high-severity transitive vulnerabilities (RCE in `serialize-javascript`, path traversal in `fast-uri`, arbitrary code in `@babel/plugin-transform-modules-systemjs`) and moderate ones (XSS in `postcss`).
+**Learning:** Standard `npm audit fix` may not always resolve transitive vulnerabilities nested deep in the dependency tree (e.g., inside `workbox-build` via `vite-plugin-pwa`). The `overrides` field in `package.json` is a powerful tool to force secure versions across the entire tree.
+**Prevention:** Regularly run `npm audit` and use `overrides` for surgical dependency updates when top-level packages have not yet updated their dependencies. Implement defense-in-depth measures like Content Security Policy (CSP) to mitigate the impact of potential injection vulnerabilities.
