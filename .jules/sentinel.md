@@ -1,0 +1,4 @@
+## 2025-05-23 - Dependency Hardening and CSP Implementation
+**Vulnerability:** Multiple transitive dependency vulnerabilities (serialize-javascript: RCE/DoS; fast-uri: path traversal/host confusion; @babel/plugin-transform-modules-systemjs: arbitrary code; postcss: XSS) and missing Content Security Policy.
+**Learning:** Using `overrides` in `package.json` is a powerful way to patch transitive vulnerabilities without waiting for top-level package updates. However, global overrides for common utilities like `brace-expansion` can break build tools (like ESLint) if they rely on specific major versions. Targeting the override to specific parent packages (e.g., `glob`) is safer.
+**Prevention:** Regularly run `npm audit` and use targeted `overrides` for critical vulnerabilities. Implement CSP early to provide defense-in-depth against XSS.
