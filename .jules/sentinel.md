@@ -1,0 +1,4 @@
+## 2025-05-15 - Dependency Conflict Resolution with Peer Dependency Constraints
+**Vulnerability:** Multiple high-severity transitive vulnerabilities in `serialize-javascript`, `fast-uri`, and `@babel/plugin-transform-modules-systemjs`.
+**Learning:** Standard `npm audit fix` was blocked by peer dependency conflicts between `vite-plugin-pwa@1.2.0` and `vite@8.0.8`. Additionally, a top-level override for `brace-expansion@5.x` broke `eslint`, which requires `brace-expansion@1.x`.
+**Prevention:** Use targeted `overrides` in `package.json` for transitive dependencies and use the `--legacy-peer-deps` flag during installation to navigate strict peer dependency constraints in the Vite 8 ecosystem. Nested overrides (e.g., `brace-expansion` under `glob`) should be used to avoid breaking root-level tools that rely on specific major versions.
