@@ -1,0 +1,4 @@
+## 2026-05-25 - Dependency Vulnerability Remediation and Security Defaults
+**Vulnerability:** Multiple transitive vulnerabilities (serialize-javascript, fast-uri, @babel/plugin-transform-modules-systemjs) and configuration-level XSS risks in PostCSS.
+**Learning:** Standard templates and even recent initializations can carry a significant burden of transitive vulnerabilities. Dependency 'overrides' in package.json are a surgical way to fix these without breaking top-level peer dependencies like vite-plugin-pwa.
+**Prevention:** Regular `npm audit` scans and proactive use of `overrides` for critical transitive packages. Ensure ESLint is configured to support project-specific patterns (like Framer Motion's `motion` or React component props) to prevent "lint fatigue" from ignoring real security warnings.
