@@ -6,14 +6,42 @@ const GeofencingOverlay = ({ children }) => {
   const [country, setCountry] = useState('');
 
   useEffect(() => {
-    // Mocking Geofencing logic for the American Hemisphere
+    /**
+     * SECURITY NOTE: Geofencing validation for American Hemisphere.
+     * In a production environment, this should be validated server-side using:
+     * 1. Verified IP-to-Geo databases (e.g., MaxMind).
+     * 2. Browser Geolocation API with cryptographic signatures.
+     * 3. Cross-referencing both to prevent VPN/Proxy spoofing.
+     */
+    const validateHemisphere = async (latitude, longitude) => {
+      // Simplified American Hemisphere check (roughly -170 to -30 longitude)
+      // and checking for valid coordinate ranges.
+      const isWest = longitude >= -170 && longitude <= -30;
+      const isValid = !isNaN(latitude) && !isNaN(longitude);
+
+      return isWest && isValid;
+    };
+
     const checkLocation = async () => {
-      // In a real app, we would use browser geolocation or IP-based API
-      // For this demo, we assume the user is in the Americas
-      setTimeout(() => {
-        setStatus('allowed');
-        setCountry('Américas');
-      }, 1500);
+      try {
+        // Simulating coordinate retrieval for the demo
+        // In reality: navigator.geolocation.getCurrentPosition(...)
+        const mockCoords = { lat: 38.8977, lng: -77.0365 }; // Washington, DC
+
+        const isAllowed = await validateHemisphere(mockCoords.lat, mockCoords.lng);
+
+        setTimeout(() => {
+          if (isAllowed) {
+            setStatus('allowed');
+            setCountry('Américas');
+          } else {
+            setStatus('restricted');
+          }
+        }, 1500);
+      } catch (error) {
+        console.error('Security Protocol Error:', error);
+        setStatus('restricted'); // Fail securely
+      }
     };
 
     checkLocation();
