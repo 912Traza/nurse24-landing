@@ -1,0 +1,4 @@
+## 2026-05-30 - Dependency Hardening in Jules Health PWA
+**Vulnerability:** Multiple high-severity vulnerabilities in transitive dependencies: RCE/DoS in `serialize-javascript` (CVE-2024-47764), Path Traversal in `fast-uri` (CVE-2025-27312), XSS in `postcss` (CVE-2024-51733), and arbitrary code generation in `@babel/plugin-transform-modules-systemjs`.
+**Learning:** In a modern React/Vite/PWA stack, vulnerabilities often hide deep in the dependency tree (e.g., `workbox-build` -> `@rollup/plugin-terser` -> `serialize-javascript`). Standard `npm audit fix` often fails due to peer dependency conflicts between `vite-plugin-pwa` and the latest `vite` versions.
+**Prevention:** Use the `overrides` field in `package.json` for surgical patching of transitive dependencies when automated fixes are blocked by peer conflicts. Use `--legacy-peer-deps` during installation to manage known PWA plugin version mismatches without compromising security.
