@@ -1,0 +1,4 @@
+## 2025-05-15 - Transitive Dependency Hardening
+**Vulnerability:** Multiple high-severity vulnerabilities (RCE in `serialize-javascript`, Path Traversal in `fast-uri`, Arbitrary Code Execution in `@babel/plugin-transform-modules-systemjs`) were present in transitive dependencies.
+**Learning:** Standard `npm audit fix` can sometimes fail or be insufficient when vulnerabilities are nested deep in the dependency tree or when peer dependency conflicts exist (e.g., between `vite` and `vite-plugin-pwa`). Manual `overrides` in `package.json` provide a reliable way to force secure versions across the entire project.
+**Prevention:** Regularly run `npm audit` and use the `overrides` field in `package.json` to surgically update vulnerable transitive dependencies that are not directly listed in `dependencies` or `devDependencies`.
