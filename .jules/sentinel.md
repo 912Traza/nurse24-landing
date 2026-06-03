@@ -1,0 +1,4 @@
+## 2026-06-03 - Transitive Dependency Hardening
+**Vulnerability:** Multiple high and moderate severity vulnerabilities in transitive dependencies (CVE-2024-47764 in `serialize-javascript`, path traversal in `fast-uri`, etc.).
+**Learning:** Standard `npm audit fix` can fail to resolve transitive vulnerabilities if top-level dependencies haven't updated their own dependency ranges, or if there are peer dependency conflicts. Manual `overrides` in `package.json` provide a surgical way to force secure versions without waiting for upstream package updates or triggering breaking major version changes.
+**Prevention:** Regularly scan dependencies using `npm audit` and proactively use the `overrides` field for critical/high vulnerabilities that cannot be resolved through standard updates. Use nested overrides (e.g., `glob/brace-expansion`) when a global override might break other packages requiring older versions.
