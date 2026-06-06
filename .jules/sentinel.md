@@ -1,0 +1,4 @@
+## 2026-06-03 - Transitive Dependency Hardening
+**Vulnerability:** Multiple high-severity vulnerabilities (RCE, Path Traversal, DoS) in transitive dependencies: `serialize-javascript`, `fast-uri`, `@babel/plugin-transform-modules-systemjs`, and `react-router`.
+**Learning:** Standard `npm audit fix` often fails to resolve transitive issues when direct dependencies have restrictive version ranges. The `overrides` field in `package.json` provides a surgical way to force secure versions across the entire dependency tree without requiring a major version upgrade of the top-level packages.
+**Prevention:** Regularly audit transitive dependencies and use the `overrides` field to pin secure versions as soon as patches are available, even if direct dependencies haven't updated their requirements yet.
