@@ -1,24 +1,24 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { UserCheck, Award, GraduationCap, ShieldCheck } from 'lucide-react';
 import Button3D from './components/Button3D';
 import EscudoAmericas from './components/EscudoAmericas';
 import GeofencingOverlay from './components/GeofencingOverlay';
 
-const RoleCard = ({ title, description, icon: Icon, color }) => (
-  <motion.div
+const RoleCard = ({ title, description, icon: RoleIcon, color }) => (
+  <Motion.div
     whileHover={{ y: -5 }}
     className="bg-white dark:bg-jules-dark/50 p-6 rounded-3xl shadow-xl border border-jules-purple/10 flex flex-col items-center text-center gap-4"
   >
     <div className={`p-4 rounded-2xl ${color} bg-opacity-20`}>
-      <Icon size={32} className={color.replace('bg-', 'text-')} />
+      <RoleIcon size={32} className={color.replace('bg-', 'text-')} />
     </div>
     <div>
       <h3 className="text-lg font-bold text-jules-dark dark:text-white">{title}</h3>
       <p className="text-sm opacity-60 mt-1">{description}</p>
     </div>
     <Button3D color={color} className="w-full text-xs">Ingresar Portal</Button3D>
-  </motion.div>
+  </Motion.div>
 );
 
 function App() {
