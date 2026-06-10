@@ -5,13 +5,13 @@ import Button3D from './components/Button3D';
 import EscudoAmericas from './components/EscudoAmericas';
 import GeofencingOverlay from './components/GeofencingOverlay';
 
-const RoleCard = ({ title, description, icon: Icon, color }) => (
+const RoleCard = ({ title, description, icon: RoleIcon, color }) => (
   <motion.div
     whileHover={{ y: -5 }}
     className="bg-white dark:bg-jules-dark/50 p-6 rounded-3xl shadow-xl border border-jules-purple/10 flex flex-col items-center text-center gap-4"
   >
-    <div className={`p-4 rounded-2xl ${color} bg-opacity-20`}>
-      <Icon size={32} className={color.replace('bg-', 'text-')} />
+    <div className={`p-4 rounded-2xl ${color}/20`}>
+      <RoleIcon size={32} className={color.replace('bg-', 'text-')} />
     </div>
     <div>
       <h3 className="text-lg font-bold text-jules-dark dark:text-white">{title}</h3>
