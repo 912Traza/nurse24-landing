@@ -1,0 +1,4 @@
+## 2026-06-08 - Transitive Dependency Hardening in PWA
+**Vulnerability:** Multiple high-severity vulnerabilities in transitive dependencies including ReDoS in 'serialize-javascript', Path Traversal in 'fast-uri', and RCE/DoS in 'react-router'.
+**Learning:** Standard 'npm audit fix' often fails in complex PWA projects due to peer dependency conflicts (e.g., between 'vite-plugin-pwa' and 'vite'). Manual use of the 'overrides' field in 'package.json' provides surgical precision for security patching without breaking the main package tree or forcing incompatible major version upgrades.
+**Prevention:** Regularly audit dependencies and use 'overrides' for deep transitive vulnerabilities that direct updates cannot reach. Always use '--legacy-peer-deps' when installing if the PWA plugin stack has strict version constraints.
