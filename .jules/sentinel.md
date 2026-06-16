@@ -1,0 +1,4 @@
+## 2026-06-16 - Transitive Dependency Hardening & CSP Meta-Tag Constraints
+**Vulnerability:** Multiple high-severity vulnerabilities (RCE, DoS, Path Traversal) in transitive dependencies (`react-router`, `serialize-javascript`, `fast-uri`, `vite`).
+**Learning:** Standard `npm audit fix` was insufficient due to complex peer dependency conflicts between Vite 8 and `vite-plugin-pwa` version 1.2.0. Additionally, the `frame-ancestors` CSP directive is ineffective when delivered via a `<meta>` tag.
+**Prevention:** Use the `overrides` field in `package.json` for surgical transitive dependency updates. Ensure security PRs focus strictly on remediation and avoid unrelated linting/refactoring (scope creep). Note that clickjacking protection via `frame-ancestors` must be implemented as an HTTP response header.
