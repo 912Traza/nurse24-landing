@@ -1,0 +1,4 @@
+## 2026-06-15 - Transitive Dependency Hardening
+**Vulnerability:** High-severity vulnerabilities in transitive dependencies (e.g., `serialize-javascript`, `fast-uri`, `react-router`) were bypassable by standard `npm audit fix` due to complex peer dependency conflicts in the PWA build stack.
+**Learning:** In projects with strict peer dependency constraints (e.g., `vite-plugin-pwa` requiring specific `vite` versions), `npm audit fix` often fails to update transitive dependencies without manual intervention or aggressive flags that could break the build.
+**Prevention:** Use the `overrides` field in `package.json` to surgically force secure versions of transitive dependencies. Always verify that these overrides do not conflict with direct dependencies and that the build remains functional using functional smoke tests.
