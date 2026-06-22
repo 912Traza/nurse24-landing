@@ -1,0 +1,4 @@
+## 2026-06-22 - Transitive Dependency Hardening
+**Vulnerability:** Multiple high and moderate severity vulnerabilities (RCE, DoS, NTLMv2 disclosure, XSS) in transitive dependencies including `serialize-javascript`, `fast-uri`, `postcss`, and `js-yaml`, along with direct vulnerabilities in `react-router-dom` and `vite`.
+**Learning:** Standard `npm audit fix` was blocked by complex peer dependency conflicts between `vite` 8 and `vite-plugin-pwa`. Additionally, `npm install` failed with `EOVERRIDE` when `postcss` was listed in both `devDependencies` and `overrides` with slightly different version ranges.
+**Prevention:** Use the `overrides` field in `package.json` for precise control over transitive dependency versions. Ensure that any package listed in both `devDependencies` and `overrides` uses the exact same version string to avoid `EOVERRIDE` errors. Always use `--legacy-peer-deps` to manage peer conflicts in the PWA stack.
