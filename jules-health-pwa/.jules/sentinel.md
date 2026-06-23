@@ -1,0 +1,4 @@
+## 2026-06-23 - Transitive Dependency Hardening
+**Vulnerability:** Multiple high-severity vulnerabilities in transitive dependencies, including RCE in `serialize-javascript` (via `workbox-build`), path traversal in `fast-uri`, and CSRF/DoS in `react-router`.
+**Learning:** Standard `npm audit fix` can be blocked by peer dependency conflicts (e.g., `vite-plugin-pwa` requiring Vite < 8). Manual `overrides` in `package.json` provide a reliable way to enforce secure versions of deeply nested dependencies without breaking top-level package compatibility.
+**Prevention:** Use the `overrides` (or `resolutions` for yarn) field to surgically patch transitive vulnerabilities identified by `npm audit` that aren't resolved by top-level updates. Always use `--legacy-peer-deps` when dealing with PWA projects that have strict Vite version requirements.
