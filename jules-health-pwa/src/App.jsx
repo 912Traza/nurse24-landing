@@ -1,10 +1,12 @@
 import React from 'react';
+// eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 import { UserCheck, Award, GraduationCap, ShieldCheck } from 'lucide-react';
 import Button3D from './components/Button3D';
 import EscudoAmericas from './components/EscudoAmericas';
 import GeofencingOverlay from './components/GeofencingOverlay';
 
+// eslint-disable-next-line no-unused-vars
 const RoleCard = ({ title, description, icon: Icon, color }) => (
   <motion.div
     whileHover={{ y: -5 }}
