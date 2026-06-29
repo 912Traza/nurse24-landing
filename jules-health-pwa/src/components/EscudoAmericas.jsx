@@ -1,5 +1,6 @@
 import React from 'react';
 import { Shield, Globe } from 'lucide-react';
+// eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 
 const EscudoAmericas = () => {
