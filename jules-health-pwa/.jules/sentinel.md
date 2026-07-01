@@ -1,0 +1,4 @@
+## 2026-07-01 - Transitive Dependency Hardening
+**Vulnerability:** Multiple high-severity vulnerabilities including RCE in `react-router-dom` (GHSA-49rj-9fvp-4h2h), security bypasses in `vite` (GHSA-v6wh-96g9-6wx3), and path traversal in `fast-uri` (GHSA-q3j6-qgpj-74h6).
+**Learning:** Standard `npm audit fix` can be blocked by peer dependency conflicts (e.g., `vite-plugin-pwa` requiring Vite < 8). Manual `overrides` in `package.json` combined with pinning versions in `dependencies`/`devDependencies` and using `--legacy-peer-deps` is a more reliable way to force secure versions of transitive dependencies without breaking the dependency tree.
+**Prevention:** Regularly audit transitive dependencies and use the `overrides` field in `package.json` to enforce known secure versions when top-level packages lag behind in their dependency updates.
