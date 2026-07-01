@@ -1,0 +1,4 @@
+## 2024-07-01 - Transitive Dependency Hardening
+**Vulnerability:** Multiple high and moderate vulnerabilities in transitive dependencies (GHSA-4x5r-pxfx-6jf8, GHSA-fv7c-fp4j-7gwp, GHSA-q3j6-qgpj-74h6, GHSA-v39h-62p7-jpjc, GHSA-h67p-54hq-rp68, GHSA-qx2v-qp2m-jg93, GHSA-49rj-9fvp-4h2h, GHSA-8x6r-g9mw-2r78, GHSA-84g9-w2xq-vcv6, GHSA-5c6j-r48x-rmvq, GHSA-qj8w-gfj5-8c6v, GHSA-v6wh-96g9-6wx3, GHSA-fx2h-pf6j-xcff).
+**Learning:** Manual `overrides` in `package.json` are necessary when `npm audit fix` cannot resolve deep transitive vulnerabilities due to peer dependency conflicts (e.g., Vite 8 vs vite-plugin-pwa).
+**Prevention:** Regularly scan for transitive vulnerabilities and use `overrides` for targeted hardening of core security-sensitive packages like `@babel/core`, `serialize-javascript`, and `fast-uri`.
