@@ -1,0 +1,4 @@
+## 2026-07-02 - Transitive Dependency Hardening
+**Vulnerability:** Multiple high-severity vulnerabilities (RCE, Path Traversal, DoS) across transitive dependencies including `serialize-javascript`, `fast-uri`, `js-yaml`, and `@babel/core`.
+**Learning:** Standard `npm audit fix` was blocked by peer dependency conflicts between `vite@8` and `vite-plugin-pwa@1.2.0`. Manual `overrides` in `package.json` provided a reliable mechanism to enforce secure versions of deeply nested dependencies without breaking the PWA build.
+**Prevention:** Regularly monitor `npm audit` and use the `overrides` field for transitive vulnerabilities that cannot be resolved through top-level package updates alone, especially in complex PWA environments. Ensure `postcss` versions are aligned in both `devDependencies` and `overrides` to prevent `EOVERRIDE` errors.

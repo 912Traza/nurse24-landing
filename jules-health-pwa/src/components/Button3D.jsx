@@ -1,8 +1,8 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const Button3D = ({ children, onClick, className = "", color = "bg-jules-purple" }) => {
   return (
-    <motion.button
+    <Motion.button
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95, y: 4 }}
       onClick={onClick}
@@ -19,7 +19,7 @@ const Button3D = ({ children, onClick, className = "", color = "bg-jules-purple"
       `}
     >
       {children}
-    </motion.button>
+    </Motion.button>
   );
 };
 
