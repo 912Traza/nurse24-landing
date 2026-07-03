@@ -1,0 +1,4 @@
+## 2026-07-03 - Transitive Dependency Hardening and CSP Enhancement
+**Vulnerability:** High-severity RCE in `react-router` (GHSA-49rj-9fvp-4h2h) and `serialize-javascript` (GHSA-5c6j-r48x-rmvq), Path Traversal in `fast-uri` (GHSA-q3j6-qgpj-74h6), and Arbitrary File Read in `@babel/core` (GHSA-4x5r-pxfx-6jf8).
+**Learning:** Standard `npm audit fix` often fails to resolve transitive vulnerabilities when peer dependency conflicts exist (e.g., Vite 8 vs vite-plugin-pwa). Manual `overrides` in `package.json` provide a robust mechanism to enforce secure versions of deeply nested dependencies.
+**Prevention:** Regularly audit transitive dependencies and use the `overrides` field to pin secure versions when top-level updates are blocked by peer conflicts. Complement dependency hardening with defense-in-depth measures like Content Security Policy (CSP).
