@@ -5,6 +5,8 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#aa3bff" />
+    <!-- Mitigates XSS by restricting source of scripts and other resources -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';" />
     <link rel="manifest" href="/manifest.json" />
     <title>Jules Health - Escudo de las Américas</title>
   </head>
