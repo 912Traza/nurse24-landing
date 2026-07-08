@@ -1,0 +1,4 @@
+## 2026-07-06 - Transitive Dependency Hardening and CSP Implementation
+**Vulnerability:** Multiple high-severity transitive vulnerabilities were identified in `@babel/core`, `@babel/plugin-transform-modules-systemjs`, `fast-uri`, `js-yaml`, `postcss`, `react-router-dom`, `serialize-javascript`, and `vite`. These included RCE, Path Traversal, and Arbitrary File Read.
+**Learning:** Standard `npm audit fix` was restricted by peer dependency conflicts between Vite 8 and `vite-plugin-pwa`. Relying on top-level updates alone often leaves deep transitive vulnerabilities unpatched if sub-dependencies have loose version constraints or are slow to update.
+**Prevention:** Use the `overrides` field in `package.json` to enforce secure versions of transitive dependencies deterministically. Combine this with a Content Security Policy (CSP) meta tag in `index.html` as a layer of defense-in-depth against XSS and data injection, even if a dependency is compromised.
